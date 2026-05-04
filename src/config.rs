@@ -59,6 +59,9 @@ pub struct MiniserveConfig {
     /// Show hidden files
     pub show_hidden: bool,
 
+    /// Serve files inline (omit Content-Disposition: attachment) so browsers render PDFs etc.
+    pub inline_content: bool,
+
     /// Default sorting method
     pub default_sorting_method: SortingMethod,
 
@@ -338,6 +341,7 @@ impl MiniserveConfig {
             path_explicitly_chosen,
             no_symlinks: args.no_symlinks,
             show_hidden: args.hidden,
+            inline_content: args.inline_content,
             default_sorting_method: args.default_sorting_method,
             default_sorting_order: args.default_sorting_order,
             route_prefix,

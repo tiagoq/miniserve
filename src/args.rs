@@ -168,6 +168,15 @@ pub struct CliArgs {
     #[arg(short = 'H', long = "hidden", env = "MINISERVE_HIDDEN")]
     pub hidden: bool,
 
+    /// Serve files inline in the browser instead of forcing a download.
+    ///
+    /// By default, miniserve sends `Content-Disposition: attachment` for any file whose MIME
+    /// type isn't image/text/video/audio (notably PDFs). With this flag, no
+    /// `Content-Disposition` header is set, so the browser decides based on MIME type --
+    /// PDFs render in the built-in viewer, binaries still get downloaded, etc.
+    #[arg(long = "inline-content", env = "MINISERVE_INLINE_CONTENT")]
+    pub inline_content: bool,
+
     /// Default sorting method for file list
     #[arg(
         short = 'S',

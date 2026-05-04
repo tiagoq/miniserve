@@ -406,6 +406,12 @@ fn configure_app(app: &mut web::ServiceConfig, conf: &MiniserveConfig) {
             files = files.use_hidden_files();
         }
 
+        if conf.inline_content {
+            // Don't send Content-Disposition: attachment; let the browser decide based on MIME
+            // type. PDFs etc. render inline; unknown binaries still download.
+            files = files.disable_content_disposition();
+        }
+
         let base_path = conf.path.clone();
         let no_symlinks = conf.no_symlinks;
         files
